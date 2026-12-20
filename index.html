@@ -294,6 +294,32 @@
   .bagla small { display: block; font-size: 12.5px; color: var(--ikincil); margin-top: 1px; }
   .bagla > svg { color: var(--amber); }
 
+  /* Burada izle */
+  .oynatici { position: relative; display: block; width: min(100%, 340px); aspect-ratio: 9/16; margin: 16px auto 0; padding: 0; border: 1px solid var(--cizgi2); border-radius: 18px; overflow: hidden; background: #000; cursor: pointer; color: #fff; font: inherit; }
+  .oynatici img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(.7); transition: filter .3s, transform .5s var(--kolay); }
+  .oynatici:hover img { filter: brightness(.55); transform: scale(1.03); }
+  .oynat-dugme { position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; margin: -36px 0 0 -36px; border-radius: 50%; display: grid; place-items: center; background: var(--kirmizi); box-shadow: 0 0 0 10px rgba(229,56,59,.25), 0 16px 40px rgba(229,56,59,.6); transition: transform .25s var(--kolay); }
+  .oynatici:hover .oynat-dugme { transform: scale(1.08); }
+  .oynat-dugme svg { width: 28px; height: 28px; margin-left: 4px; }
+  .oynat-yazi { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-weight: 700; font-size: 14px; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+  .oynatici.oynuyor { cursor: default; }
+  .oynatici iframe { width: 100%; height: 100%; border: 0; display: block; }
+  /* Kısa link */
+  .kisa-link { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding: 10px 10px 10px 14px; border-radius: 14px; border: 1px dashed var(--cizgi2); color: var(--ikincil); font-size: 12.5px; }
+  .kisa-link > svg { color: var(--amber); }
+  .kisa-link > span { flex: 1; min-width: 0; }
+  .kisa-link b { display: block; color: var(--yazi); font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Öneri */
+  .oneri { position: relative; display: grid; gap: 22px; padding: 26px 22px; border-radius: 24px; background: radial-gradient(120% 140% at 0% 0%, rgba(229,56,59,.16), transparent 55%), radial-gradient(100% 120% at 100% 100%, rgba(242,198,121,.10), transparent 55%), var(--yuzey); border: 1px solid var(--cizgi2); overflow: hidden; }
+  @media (min-width: 900px) { .oneri { grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding: 44px; } }
+  .oneri h2 { font-size: clamp(26px, 6vw, 36px); line-height: 1.1; letter-spacing: -.03em; margin-top: 12px; }
+  .oneri-yazi p { color: var(--ikincil); margin-top: 10px; }
+  .oneri-form { display: grid; gap: 10px; }
+  .oneri-form input { width: 100%; height: 52px; padding: 0 16px; border-radius: 14px; border: 1px solid var(--cizgi2); background: rgba(10,9,9,.7); color: var(--yazi); font: inherit; font-size: 16px; }
+  .oneri-form input::placeholder { color: var(--soluk); }
+  .oneri-form input:focus { outline: none; border-color: rgba(229,56,59,.7); box-shadow: 0 0 0 4px rgba(229,56,59,.15); }
+  .oneri-form .dugme { height: 50px; }
+  .oneri-not { font-size: 13px; color: var(--amber); min-height: 1em; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .gec, .gir, h1 .harf, h1 .nokta { opacity: 1 !important; translate: none !important; scale: none !important; transform: none !important; filter: none !important; } }
 </style>
 </head>
@@ -389,12 +415,24 @@
   </section>
   <p class="bos gizli" id="bos">Sonuç yok. Başka bir kelime dene.</p>
 
+  <section class="bolum" id="oneri">
+    <div class="oneri gec">
+      <div class="oneri-yazi"><span class="ust-etiket">Öneri</span><h2>Hangi aracı denememi istersin?</h2><p>Yaz ve Instagram'dan bana gönder. Önerileri okuyorum; sıradaki video buradan çıkabilir.</p></div>
+      <form class="oneri-form" id="oneriForm">
+        <label class="sr" for="oneriMetin">Önerin</label>
+        <input id="oneriMetin" maxlength="200" placeholder="Örn. fotoğrafın arka planını silen bedava program" autocomplete="off" required>
+        <button class="dugme kirmizi" type="submit"><svg class="dolu"><use href="#i-ig"/></svg>Instagram'dan gönder</button>
+        <p class="oneri-not" id="oneriNot" role="status"></p>
+      </form>
+    </div>
+  </section>
+
   <section class="bolum" id="hakkinda">
     <div class="bas"><div><span class="ust-etiket">Hakkında</span><h2>Bu sayfa nasıl çalışıyor?</h2></div></div>
     <div class="ilkeler">
       <div class="ilke gec"><span class="kutu"><svg class="ic"><use href="#i-link"/></svg></span><h3>Resmi kaynak</h3><p>Her bağlantı aracın kendi sitesine ya da GitHub sayfasına gider. Arada başka bir site yok.</p></div>
       <div class="ilke gec"><span class="kutu"><svg class="ic"><use href="#i-etiket"/></svg></span><h3>Ücretsiz</h3><p>Listelenen araçların hepsi bedava, çoğu açık kaynak.</p></div>
-      <div class="ilke gec"><span class="kutu"><svg class="ic"><use href="#i-kalkan"/></svg></span><h3>Dosya yok, reklam yok</h3><p>Bu sayfada dosya barındırılmaz ve reklam gösterilmez. Kurulum adımları videodaki hâliyle yazılı.</p></div>
+      <div class="ilke gec"><span class="kutu"><svg class="ic"><use href="#i-kalkan"/></svg></span><h3>Dosya yok, reklam yok</h3><p>Bu sayfada dosya barındırılmaz ve reklam gösterilmez. Kurulum adımları videodaki hâliyle yazılı.<span id="sayac-not"></span></p></div>
     </div>
   </section>
 </main>
@@ -420,7 +458,7 @@
 
 <script>
 const ARACLAR = [
-  { id: 'iphone-kestirme', ad: 'Çalınan iPhone kestirmesi', kisa: 'Şarja takılınca hırsızın fotoğrafı ve konumu mailine gelsin.', platform: 'iPhone · Kestirmeler', etiket: ['iPhone', 'Kestirme'], kat: ['iphone', 'guvenlik'], yeni: true,
+  { id: 'iphone-kestirme', ad: 'Çalınan iPhone kestirmesi', kisa: 'Şarja takılınca hırsızın fotoğrafı ve konumu mailine gelsin.', platform: 'iPhone · Kestirmeler', etiket: ['iPhone', 'Kestirme'], kat: ['iphone', 'guvenlik'], yeni: true, icloud: '' /* iCloud linki gelince buraya: 'https://www.icloud.com/shortcuts/...' */,
     metin: 'iPhone şarja takılınca ön kamerayla fotoğraf çekip konumla birlikte e-posta atan otomasyon. Çoğu kişinin yanlış kurduğu 3 yer düzeltilmiş hâli.',
     adimlar: [
       ['Kestirmeler → <b>Otomasyon</b> → yeni otomasyon oluştur.'],
@@ -540,17 +578,31 @@ function acVideo(ad) {
   $('#panel').innerHTML = `<div class="tutamac"></div>
     <div class="p-ust"><img src="${v.kapak}" alt=""><div><h3 id="d-baslik">${kac(v.baslik)}</h3><div class="platform">Instagram Reels · ${tarihYaz(v.zaman, true)}</div></div>
       <button class="kapat" aria-label="Kapat">${ikon('x')}</button></div>
+    ${YT[v.ad] ? `<button class="oynatici" data-yt="${YT[v.ad]}" aria-label="Videoyu burada izle"><img src="${v.kapak}" alt=""><span class="oynat-dugme">${ikon('oynat', 'dolu')}</span><span class="oynat-yazi">Burada izle</span></button>` : ''}
     <div class="vsayilar"><div><b>${kaca(v.izlenme)}</b><span>izlenme</span></div><div><b>${kaca(v.begeni)}</b><span>beğeni</span></div><div><b>${kaca(v.yorum)}</b><span>yorum</span></div><div><b>${kaca(v.paylasim)}</b><span>paylaşım</span></div></div>
     ${arac ? `<div class="bagla-baslik">Videodaki araç</div><button class="bagla" data-id="${arac.id}"><img src="img/${arac.id}.jpg" alt=""><span><b>${arac.ad}</b><small>${arac.kisa}</small></span>${ikon('ok')}</button>` : ''}
     ${metin ? `<p class="p-metin uzun">${metin}</p>` : ''}
-    <div class="p-dugmeler"><a class="dg ana" href="${v.link}" target="_blank" rel="noopener"><svg style="fill:currentColor"><use href="#i-ig"/></svg>Instagram'da izle</a></div>`;
+    <div class="p-dugmeler"><a class="dg ana" href="${v.link}" target="_blank" rel="noopener"><svg style="fill:currentColor"><use href="#i-ig"/></svg>Instagram'da izle</a>${YT[v.ad] ? `<a class="dg ikinci" href="https://youtube.com/shorts/${YT[v.ad]}" target="_blank" rel="noopener"><svg style="fill:currentColor"><use href="#i-yt"/></svg>YouTube'da izle</a>` : ''}</div>`;
   panelAc('v-' + v.ad);
+  say('video/' + v.ad, v.baslik);
 }
 function panelAc(hash) {
   const d = $('#detay'); if (!d.open) d.showModal(); $('#panel').scrollTop = 0;
   history.replaceState(null, '', '#' + hash);
 }
-const videoYukle = fetch('veri/videolar.json').then(r => r.json()).then(veri => {
+/* ===== Tıklama sayacı (GoatCounter; çerezsiz, kişisel veri tutmaz) =====
+   Kapalı. Açmak için goatcounter.com'da hesap aç, seçtiğin kodu buraya yaz (ör. 'ibrahimdiken'). */
+const SAYAC = '';
+function say(yol, baslik) { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: yol, title: baslik || yol, event: true }); } catch {} }
+if (SAYAC) {
+  const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = `https://${SAYAC}.goatcounter.com/count`; document.head.appendChild(s);
+  $('#sayac-not').textContent = ' Hangi aracın ilgi gördüğünü görmek için çerezsiz, kişisel veri tutmayan bir ziyaret sayacı kullanılır.';
+}
+
+let YT = {};
+const ytYukle = fetch('veri/youtube.json').then(r => r.json()).then(j => { YT = j; }).catch(() => {});
+const videoYukle = Promise.all([fetch('veri/videolar.json').then(r => r.json()), ytYukle]).then(([veri]) => {
   VIDEOLAR = veri.videolar || [];
   const toplam = VIDEOLAR.reduce((t, v) => t + (v.izlenme || 0), 0);
   $('#s-video').dataset.say = VIDEOLAR.length;
@@ -663,14 +715,20 @@ function ac(id) {
   const a = ARACLAR.find(x => x.id === id); if (!a) return;
   const adimlar = a.adimlar ? `<ol class="adimlar">${a.adimlar.map(([t, d]) => `<li class="${d ? 'duz' : ''}"><span>${d ? `<span class="dz">Düzeltme ${d}</span>` : ''}${t}</span></li>`).join('')}</ol>` : '';
   const kod = a.kod ? `<div class="kod"><code>${a.kod}</code><button class="kopyala" data-kopya="${a.kod}">${ikon('kopya')}<span>Kopyala</span></button></div>` : '';
-  const linkler = a.linkler ? `<div class="p-dugmeler">${a.linkler.map(([y, u, i], n) => `<a class="dg ${n === 0 ? 'ana' : 'ikinci'}" href="${u}" target="_blank" rel="noopener">${ikon(i || (y.includes('GitHub') ? 'dis' : 'dis'))}${y}</a>`).join('')}</div>` : '';
+  const linkler = a.linkler ? `<div class="p-dugmeler">${a.linkler.map(([y, u, i], n) => `<a class="dg ${n === 0 && !a.icloud ? 'ana' : 'ikinci'}" href="${u}" target="_blank" rel="noopener">${ikon(i || (y.includes('GitHub') ? 'dis' : 'dis'))}${y}</a>`).join('')}</div>` : '';
+  const icloud = a.icloud ? `<div class="p-dugmeler"><a class="dg ana" href="${a.icloud}" target="_blank" rel="noopener">${ikon('indir')}Kestirmeyi indir</a></div>
+    <div class="not">${ikon('bilgi')}<span>İndirdiğin kestirme <b>tetikleyiciyle gelmez</b>. Kestirmeler › Otomasyon'dan "Güç Kaynağına Bağlandığında" otomasyonunu kendin kurup bu kestirmeyi seç.</span></div>` : '';
+  const kisa = `ibrahimdiken.github.io/${KISA[a.id] || a.id}`;
+  const kisaLink = `<div class="kisa-link">${ikon('link')}<span>Kısa link<b>${kisa}</b></span><button class="kopyala" data-kopya="https://${kisa}">${ikon('kopya')}<span>Kopyala</span></button></div>`;
   $('#panel').innerHTML = `<div class="tutamac"></div>
     <div class="p-ust"><img src="img/${a.id}.jpg" alt=""><div><h3 id="d-baslik">${a.ad}</h3><div class="platform">${a.platform}</div></div>
       <button class="kapat" aria-label="Kapat">${ikon('x')}</button></div>
     ${a.metin ? `<p class="p-metin">${a.metin}</p>` : ''}${kod}${adimlar}
-    ${a.not ? `<div class="not">${ikon('bilgi')}<span>${a.not}</span></div>` : ''}${linkler}${aracVideolari(a.id)}`;
+    ${a.not ? `<div class="not">${ikon('bilgi')}<span>${a.not}</span></div>` : ''}${icloud}${linkler}${aracVideolari(a.id)}${kisaLink}`;
   panelAc(id);
+  say('arac/' + id, a.ad);
 }
+const KISA = { 'iphone-kestirme': 'kestirme' };
 function aracVideolari(id) {
   const vs = VIDEOLAR.filter(v => v.arac === id); if (!vs.length) return '';
   return `<div class="bagla-baslik">${vs.length > 1 ? 'Videoları' : 'Videosu'}</div>` + vs.map(v =>
@@ -679,6 +737,14 @@ function aracVideolari(id) {
 function kapat() { const d = $('#detay'); if (d.open) d.close(); }
 
 document.addEventListener('click', async e => {
+  const oy = e.target.closest('.oynatici');
+  if (oy) {
+    const id = oy.dataset.yt, kutu = document.createElement('div'); kutu.className = 'oynatici oynuyor';
+    kutu.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="Video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    oy.replaceWith(kutu); say('izle/' + id); return;
+  }
+  const dis = e.target.closest('#panel a[href^="http"]');
+  if (dis) say('tik/' + (location.hash.slice(1) || 'sayfa') + '/' + dis.textContent.trim(), dis.href);
   const vk = e.target.closest('[data-v]'); if (vk) return acVideo(vk.dataset.v);
   const k = e.target.closest('[data-id]'); if (k) return ac(k.dataset.id);
   if (e.target.closest('.kapat')) return kapat();
@@ -691,7 +757,18 @@ document.addEventListener('click', async e => {
   if (kp) { const s = kp.querySelector('span'); try { await navigator.clipboard.writeText(kp.dataset.kopya); s.textContent = 'Kopyalandı'; } catch { s.textContent = 'Seçip kopyala'; } setTimeout(() => s.textContent = 'Kopyala', 1800); }
 });
 $('#detay').addEventListener('click', e => { if (e.target.id === 'detay') kapat(); });
-$('#detay').addEventListener('close', () => history.replaceState(null, '', location.pathname));
+$('#detay').addEventListener('close', () => { history.replaceState(null, '', location.pathname); if (!$('#detay').open) $('#panel').innerHTML = ''; });
+
+// Araç öner: mesajı kopyala, Instagram DM'i aç
+$('#oneriForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const metin = $('#oneriMetin').value.trim(); if (!metin) return;
+  const mesaj = `Araç önerim: ${metin}`;
+  if (navigator.clipboard) navigator.clipboard.writeText(mesaj).catch(() => {});
+  window.open('https://ig.me/m/devibrahimdiken', '_blank', 'noopener');
+  $('#oneriNot').textContent = 'Mesajın kopyalandı. Açılan Instagram sohbetine yapıştırıp gönder.';
+  say('oneri', metin.slice(0, 60));
+});
 $('#ara').addEventListener('input', e => { sorgu = norm(e.target.value.trim()); ciz(); });
 const cubuk = $('#cubuk');
 addEventListener('scroll', () => cubuk.classList.toggle('golgeli', cubuk.getBoundingClientRect().top <= 0), { passive: true });
