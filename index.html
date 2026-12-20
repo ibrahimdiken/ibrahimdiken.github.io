@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İbrahim Diken · Videolardaki araçlar ve linkler</title>
+<meta name="description" content="@devibrahimdiken videolarında gösterdiğim bedava araçlar, iPhone kestirmeleri ve güvenlik kontrolleri: hepsi tek sayfada, resmi indirme linkleriyle.">
+<meta property="og:title" content="İbrahim Diken · Videolardaki araçlar ve linkler">
+<meta property="og:description" content="Videolarda gösterdiğim araçların resmi linkleri, kestirmeler ve kurulum adımları.">
+<meta property="og:image" content="profil.jpg">
+<meta name="theme-color" content="#0d0b0b">
+<style>
+  :root {
+    --zemin: #0d0b0b; --kart: #171313; --kart2: #1f1919; --cizgi: #2c2424;
+    --yazi: #f4efee; --soluk: #a99f9d; --vurgu: #e5383b; --vurgu-acik: #ff6b6e; --amber: #f2c679;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    background: radial-gradient(1200px 600px at 50% -200px, #3a1214 0%, transparent 60%), var(--zemin);
+    color: var(--yazi); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh; padding: max(28px, env(safe-area-inset-top)) 16px 48px;
+  }
+  .sayfa { max-width: 560px; margin: 0 auto; }
+  header { text-align: center; margin-bottom: 26px; }
+  .profil { width: 96px; height: 96px; border-radius: 50%; border: 3px solid var(--vurgu); box-shadow: 0 0 0 6px rgba(229,56,59,.15); object-fit: cover; }
+  h1 { font-size: 24px; margin-top: 12px; letter-spacing: -.01em; }
+  .kullanici { color: var(--soluk); font-size: 14px; }
+  .slogan { margin: 10px auto 0; max-width: 420px; color: #d8cfcd; font-size: 15px; }
+  .sosyal { display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .sosyal a { color: var(--yazi); text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; background: var(--kart2); border: 1px solid var(--cizgi); }
+  .sosyal a:hover { border-color: var(--vurgu); }
+  .ara { width: 100%; margin: 6px 0 22px; padding: 13px 16px; border-radius: 14px; border: 1px solid var(--cizgi); background: var(--kart); color: var(--yazi); font-size: 16px; }
+  .ara:focus { outline: 2px solid var(--vurgu); outline-offset: 1px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--soluk); margin: 26px 4px 10px; }
+  .kart { background: var(--kart); border: 1px solid var(--cizgi); border-radius: 18px; padding: 16px; margin-bottom: 12px; }
+  .kart.one { border-color: rgba(242,198,121,.45); background: linear-gradient(180deg, rgba(242,198,121,.08), transparent 60%), var(--kart); }
+  .ust { display: flex; gap: 12px; align-items: flex-start; }
+  .ikon { flex: 0 0 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: var(--kart2); border: 1px solid var(--cizgi); }
+  .baslik { font-weight: 700; font-size: 17px; line-height: 1.3; }
+  .etiket { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 6px; margin-left: 6px; vertical-align: 2px; background: rgba(229,56,59,.16); color: var(--vurgu-acik); }
+  .etiket.yeni { background: rgba(242,198,121,.16); color: var(--amber); }
+  .aciklama { color: #d3cac8; font-size: 14.5px; margin-top: 4px; }
+  .platform { color: var(--soluk); font-size: 13px; margin-top: 6px; }
+  .dugmeler { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .dugme { flex: 1 1 auto; text-align: center; text-decoration: none; font-weight: 700; font-size: 15px; padding: 11px 14px; border-radius: 12px; color: #fff; background: var(--vurgu); border: 0; cursor: pointer; font-family: inherit; }
+  .dugme:hover { background: #f04447; }
+  .dugme.ikincil { background: var(--kart2); color: var(--yazi); border: 1px solid var(--cizgi); }
+  .dugme.ikincil:hover { border-color: var(--vurgu); }
+  .dugme[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+  details { margin-top: 12px; border-top: 1px solid var(--cizgi); padding-top: 10px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 14.5px; color: var(--yazi); list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "▸ "; color: var(--vurgu); }
+  details[open] summary::before { content: "▾ "; }
+  ol, ul { margin: 10px 0 0 20px; font-size: 14.5px; color: #d8cfcd; }
+  li { margin: 5px 0; }
+  li b { color: var(--yazi); }
+  .duzeltme { color: var(--amber); font-weight: 700; }
+  .not { margin-top: 10px; font-size: 13.5px; color: var(--soluk); background: var(--kart2); border-radius: 10px; padding: 10px 12px; }
+  .kod { display: flex; gap: 8px; align-items: center; margin-top: 10px; background: #0a0808; border: 1px solid var(--cizgi); border-radius: 10px; padding: 8px 8px 8px 12px; }
+  .kod code { flex: 1; font: 13.5px/1.4 ui-monospace, Consolas, monospace; color: var(--amber); overflow-x: auto; white-space: nowrap; }
+  .kopyala { font: 600 13px system-ui, sans-serif; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--cizgi); background: var(--kart2); color: var(--yazi); cursor: pointer; }
+  .gizli { display: none !important; }
+  .bos { text-align: center; color: var(--soluk); padding: 20px; }
+  footer { text-align: center; color: var(--soluk); font-size: 12.5px; margin-top: 30px; line-height: 1.6; }
+  footer a { color: var(--soluk); }
+</style>
+</head>
+<body>
+<div class="sayfa">
+  <header>
+    <img class="profil" src="profil.jpg" alt="İbrahim Diken" width="96" height="96">
+    <h1>İbrahim Diken</h1>
+    <div class="kullanici">@devibrahimdiken</div>
+    <p class="slogan">Videolarda gösterdiğim araçlar, kestirmeler ve kontroller burada. Linklerin hepsi resmi kaynak; hiçbirini ben barındırmıyorum.</p>
+    <nav class="sosyal" aria-label="Sosyal medya">
+      <a href="https://www.instagram.com/devibrahimdiken/">Instagram</a>
+      <a href="https://www.youtube.com/@devibrahimdiken">YouTube</a>
+      <a href="https://github.com/ibrahimdiken">GitHub</a>
+    </nav>
+  </header>
+
+  <input class="ara" id="ara" type="search" placeholder="Ara: kestirme, fotoğraf, WhatsApp…" aria-label="Sayfada ara" autocomplete="off">
+
+  <main id="liste">
+  <h2>Yeni</h2>
+
+  <article class="kart one" data-ara="iphone kestirme çalınan telefon hırsız şarj fotoğraf konum mail otomasyon kestirmeler shortcut">
+    <div class="ust">
+      <div class="ikon" aria-hidden="true">📱</div>
+      <div>
+        <div class="baslik">Çalınan iPhone kestirmesi <span class="etiket yeni">Yeni</span></div>
+        <p class="aciklama">iPhone şarja takılınca ön kamerayla fotoğraf çekip konumla birlikte e-posta atan otomasyon. Çoğu kişinin yanlış kurduğu 3 yer düzeltilmiş hâli.</p>
+        <p class="platform">iPhone · Kestirmeler uygulaması</p>
+      </div>
+    </div>
+    <div class="dugmeler">
+      <a class="dugme" id="kestirme-link" href="#kurulum" aria-disabled="false">Adım adım kur</a>
+    </div>
+    <details id="kurulum">
+      <summary>Kurulum adımları (10 adım)</summary>
+      <ol>
+        <li>Kestirmeler → <b>Otomasyon</b> → yeni otomasyon oluştur.</li>
+        <li>Tetik: <b>Güç Kaynağına Bağlandığında</b>. <span class="duzeltme">Düzeltme 1:</span> <b>Bildir</b>'i kapat, <b>Etkin</b> açık kalsın (eski iOS'ta "Hemen Çalıştır" seç).</li>
+        <li><b>Ağ Ayrıntılarını Al</b> ekle (Wi-Fi ağının adı).</li>
+        <li><span class="duzeltme">Düzeltme 2:</span> <b>Eğer</b> ekle: Ağ Ayrıntıları <b>eşittir</b> ev Wi-Fi'ının adı.</li>
+        <li><b>Bu Kestirmeyi Durdur</b>'u Eğer'in içine sürükle. Telefon evdeyse durur, dışarıdaysa devam eder.</li>
+        <li><b>Uçak Modu: Kapalı</b>, <b>Hücresel Veri: Açık</b> ekle.</li>
+        <li><b>Şu Anki Konumu Al</b> ekle.</li>
+        <li><b>Ön kamerayla fotoğraf çek</b> (Kamera Önizlemesini Göster kapalı), sonra <b>Fotoğraflara Kaydet</b>.</li>
+        <li><b>E-posta Gönder</b>: konuya Şu Anki Konum. <span class="duzeltme">Düzeltme 3:</span> alıcıya bu telefonda açık olmayan bir adres yaz (ör. bir yakınınınki); <b>Oluşturma Sayfasını Göster</b>'i kapat.</li>
+        <li>Kaydet. Wi-Fi kapalıyken bir kere kendin çalıştır, izin sorularına "Her Zaman İzin Ver" de.</li>
+      </ol>
+      <p class="not">Dürüst not: Telefonu şarja takmazsa ya da kapatırsa işe yaramaz. Asıl koruma <b>Bul</b> (Ayarlar › Adın › Bul) ve <b>Çalınan Aygıt Koruması</b> (Ayarlar › Face ID ve Parola); ikisi de açık olsun.</p>
+    </details>
+  </article>
+
+  <h2>Bedava araçlar</h2>
+
+  <article class="kart" data-ara="upscayl fotoğraf netleştir büyüt eski bulanık yapay zeka">
+    <div class="ust"><div class="ikon" aria-hidden="true">🖼️</div><div>
+      <div class="baslik">Upscayl</div>
+      <p class="aciklama">Bulanık eski fotoğrafı yapay zekâyla 4 kat büyütüp netleştirir. Her şey kendi bilgisayarında olur, fotoğraf internete gitmez.</p>
+      <p class="platform">Windows · Mac · Linux · açık kaynak</p></div></div>
+    <div class="dugmeler"><a class="dugme" href="https://github.com/upscayl/upscayl/releases">İndir</a><a class="dugme ikincil" href="https://github.com/upscayl/upscayl">GitHub</a></div>
+  </article>
+
+  <article class="kart" data-ara="jan internetsiz chatgpt yapay zeka sohbet yerel offline">
+    <div class="ust"><div class="ikon" aria-hidden="true">🤖</div><div>
+      <div class="baslik">Jan</div>
+      <p class="aciklama">İnternet olmadan çalışan bedava yapay zekâ sohbet programı. İlk açılışta modeli bir kez indirir, sonra yazdıkların bilgisayarında kalır.</p>
+      <p class="platform">Windows · Mac · Linux · açık kaynak</p></div></div>
+    <div class="dugmeler"><a class="dugme" href="https://jan.ai">İndir</a><a class="dugme ikincil" href="https://github.com/janhq/jan">GitHub</a></div>
+  </article>
+
+  <article class="kart" data-ara="localsend airdrop dosya gönder kablosuz iphone windows android mac">
+    <div class="ust"><div class="ikon" aria-hidden="true">📤</div><div>
+      <div class="baslik">LocalSend</div>
+      <p class="aciklama">Herkes için AirDrop: aynı Wi-Fi'daki cihazlar arasında internetsiz, şifreli dosya gönderir.</p>
+      <p class="platform">Windows · Mac · Linux · Android · iPhone</p></div></div>
+    <div class="dugmeler"><a class="dugme" href="https://localsend.org">İndir</a><a class="dugme ikincil" href="https://github.com/localsend/localsend">GitHub</a></div>
+  </article>
+
+  <article class="kart" data-ara="winutil windows hızlandır temizle yavaş bilgisayar chris titus">
+    <div class="ust"><div class="ikon" aria-hidden="true">🧹</div><div>
+      <div class="baslik">WinUtil</div>
+      <p class="aciklama">Yavaşlayan Windows'u temizler: gereksiz uygulamaları kaldırır, ayarları toparlar, programları toplu kurar. PowerShell'i yönetici olarak açıp şunu yapıştır:</p>
+      <p class="platform">Windows · açık kaynak</p></div></div>
+    <div class="kod"><code>irm https://christitus.com/win | iex</code><button class="kopyala" data-kopya="irm https://christitus.com/win | iex">Kopyala</button></div>
+    <p class="not">Başlamadan önce Windows'ta bir geri yükleme noktası oluştur.</p>
+    <div class="dugmeler"><a class="dugme ikincil" href="https://github.com/ChrisTitusTech/winutil">GitHub</a></div>
+  </article>
+
+  <article class="kart" data-ara="voicestudio ses klonu seslendirme çeviri yapay zeka">
+    <div class="ust"><div class="ikon" aria-hidden="true">🎙️</div><div>
+      <div class="baslik">VoiceStudio</div>
+      <p class="aciklama">10 saniyelik kayıttan ses klonlar, videoyu başka dile kendi sesinle çevirir, konuşmayı yazıya döker. Bilgisayarında çalışır.</p>
+      <p class="platform">Bilgisayar · açık kaynak</p></div></div>
+    <p class="not">Yalnız kendi sesini ya da izin aldığın sesi kullan.</p>
+    <div class="dugmeler"><a class="dugme" href="https://github.com/debpalash/VoiceStudio">GitHub</a></div>
+  </article>
+
+  <article class="kart" data-ara="deeptutor ders not öğretmen pdf quiz yapay zeka öğrenci">
+    <div class="ust"><div class="ikon" aria-hidden="true">📚</div><div>
+      <div class="baslik">DeepTutor</div>
+      <p class="aciklama">Ders notunu ya da slaytını yükle: konuyu anlatır, soruyu adım adım çözer, quiz hazırlar. Hong Kong Üniversitesi'nin açık kaynak projesi.</p>
+      <p class="platform">Bilgisayar · açık kaynak</p></div></div>
+    <div class="dugmeler"><a class="dugme" href="https://github.com/HKUDS/DeepTutor">GitHub</a></div>
+  </article>
+
+  <article class="kart" data-ara="türkçe humanizer yapay zeka metin insan gibi yazı claude skill">
+    <div class="ust"><div class="ikon" aria-hidden="true">✍️</div><div>
+      <div class="baslik">Türkçe Humanizer <span class="etiket">Benim projem</span></div>
+      <p class="aciklama">Yapay zekâya yazdırdığın Türkçe metindeki "yapay zekâ izlerini" temizler. Wikipedia'nın listesinden Türkçe'ye uyarladım.</p>
+      <p class="platform">Claude / ChatGPT için · açık kaynak</p></div></div>
+    <div class="dugmeler"><a class="dugme" href="https://github.com/ibrahimdiken/turkce-humanizer">GitHub</a></div>
+  </article>
+
+  <h2>Güvenlik kontrolleri</h2>
+
+  <article class="kart" data-ara="whatsapp bağlı cihazlar hesap başka bilgisayar açık kontrol">
+    <div class="ust"><div class="ikon" aria-hidden="true">💬</div><div>
+      <div class="baslik">WhatsApp başka cihazda açık mı?</div>
+      <p class="aciklama">WhatsApp → Ayarlar (Android'de ⋮) → <b>Bağlı Cihazlar</b>. Tanımadığın bir bilgisayar ya da tarayıcı varsa üstüne bas, "Çıkış yap".</p>
+      <p class="platform">10 saniyelik kontrol · uygulama gerekmez</p></div></div>
+  </article>
+
+  <article class="kart" data-ara="have i been pwned şifre sızıntı e-posta veri ihlali">
+    <div class="ust"><div class="ikon" aria-hidden="true">🔓</div><div>
+      <div class="baslik">E-postam sızdırılmış mı?</div>
+      <p class="aciklama">E-postanı yaz, bilinen veri sızıntılarında geçip geçmediğine bak. Geçiyorsa o sitedeki şifreni değiştir ve iki adımlı doğrulamayı aç.</p>
+      <p class="platform">Web sitesi · ücretsiz</p></div></div>
+    <div class="dugmeler"><a class="dugme" href="https://haveibeenpwned.com">Have I Been Pwned</a></div>
+  </article>
+
+  <article class="kart" data-ara="holehe sherlock kullanıcı adı e-posta hangi sitelere üye osint">
+    <div class="ust"><div class="ikon" aria-hidden="true">🔎</div><div>
+      <div class="baslik">Holehe ve Sherlock</div>
+      <p class="aciklama">Holehe bir e-postanın hangi sitelerde kayıtlı olduğunu, Sherlock bir kullanıcı adının hangi sitelerde kullanıldığını bulur. Başkası da seni böyle arayabilir; kendini kontrol et.</p>
+      <p class="platform">Bilgisayar (Python) · açık kaynak</p></div></div>
+    <p class="not">Yalnız kendi e-postan ve kullanıcı adınla kullan.</p>
+    <div class="dugmeler"><a class="dugme ikincil" href="https://github.com/megadose/holehe">Holehe</a><a class="dugme ikincil" href="https://github.com/sherlock-project/sherlock">Sherlock</a></div>
+  </article>
+
+  <p class="bos gizli" id="bos">Bulunamadı. Başka bir kelime dene.</p>
+  </main>
+
+  <footer>
+    Araçların sahipleri kendi geliştiricileridir; ben yalnız resmi linklerini paylaşıyorum.<br>
+    Yeni videolar geldikçe bu sayfa güncellenir · <a href="https://www.instagram.com/devibrahimdiken/">@devibrahimdiken</a>
+  </footer>
+</div>
+<script>
+  const ara = document.getElementById('ara'), kartlar = [...document.querySelectorAll('.kart')], basliklar = [...document.querySelectorAll('main h2')];
+  const norm = s => s.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i');
+  ara.addEventListener('input', () => {
+    const q = norm(ara.value.trim());
+    let gorunen = 0;
+    kartlar.forEach(k => { const v = !q || norm(k.dataset.ara + ' ' + k.textContent).includes(q); k.classList.toggle('gizli', !v); if (v) gorunen++; });
+    basliklar.forEach(h => { let el = h.nextElementSibling, var_ = false; while (el && el.tagName !== 'H2') { if (el.classList.contains('kart') && !el.classList.contains('gizli')) var_ = true; el = el.nextElementSibling; } h.classList.toggle('gizli', !var_); });
+    document.getElementById('bos').classList.toggle('gizli', gorunen > 0);
+  });
+  document.getElementById('kestirme-link').addEventListener('click', e => {
+    if (e.currentTarget.getAttribute('href') === '#kurulum') { e.preventDefault(); const d = document.getElementById('kurulum'); d.open = true; d.scrollIntoView({behavior: 'smooth', block: 'start'}); }
+  });
+  document.querySelectorAll('.kopyala').forEach(b => b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(b.dataset.kopya); b.textContent = 'Kopyalandı'; } catch { b.textContent = 'Seçip kopyala'; }
+    setTimeout(() => b.textContent = 'Kopyala', 1800);
+  }));
+</script>
+</body>
+</html>
