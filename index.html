@@ -96,10 +96,21 @@
   .etiket { display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px 6px 11px; border-radius: 999px; border: 1px solid var(--cizgi2); background: rgba(255,255,255,.03); font-size: 12.5px; font-weight: 600; color: var(--ikincil); }
   .etiket i { width: 7px; height: 7px; border-radius: 50%; background: var(--kirmizi2); animation: nabiz-k 2s infinite; }
   @keyframes nabiz-k { 0% { box-shadow: 0 0 0 0 rgba(255,90,93,.6); } 70%, 100% { box-shadow: 0 0 0 8px rgba(255,90,93,0); } }
-  h1 { font: 400 clamp(92px, 25vw, 156px)/.84 "Bebas Neue", Impact, sans-serif; letter-spacing: .005em; margin-top: 26px; perspective: 600px; }
+  .kimlik-ad { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+  .kimlik-ad b { font-size: 18px; letter-spacing: -.02em; line-height: 1.1; }
+  h1 { font: 400 clamp(54px, 15vw, 100px)/.92 "Bebas Neue", Impact, sans-serif; letter-spacing: .01em; margin-top: 28px; perspective: 600px; }
   h1 .satir { display: block; }
+  h1 .satir:last-of-type { color: rgba(246,243,242,.92); }
+  .don-satir { display: flex; align-items: center; gap: .08em; }
+  .don { display: inline-block; padding-right: .04em; background: linear-gradient(90deg, var(--kirmizi2), var(--amber) 45%, var(--kirmizi2) 90%); background-size: 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 28px rgba(229,56,59,.45)); animation: akis 4s linear infinite; transition: opacity .35s, transform .35s var(--kolay), filter .35s; }
+  .don.cik { opacity: 0; transform: translateY(-.3em); filter: blur(10px); }
+  .don.alt { opacity: 0; transform: translateY(.3em); filter: blur(10px); transition: none; }
+  @keyframes akis { to { background-position: -200% 0; } }
+  .imlec { width: .07em; height: .78em; border-radius: 2px; background: var(--amber); box-shadow: 0 0 18px rgba(242,198,121,.8); animation: imlec 1s steps(2) infinite; }
+  @keyframes imlec { 50% { opacity: 0; } }
   h1 .harf { display: inline-block; opacity: 0; transform: translateY(.4em) rotateX(-70deg); animation: harf .75s var(--kolay) forwards; animation-delay: calc(.2s + var(--i) * .04s); }
-  h1 .nokta { display: inline-block; color: var(--kirmizi); opacity: 0; animation: harf .6s var(--kolay) .95s forwards; }
+  h1 .nokta { display: inline-block; color: var(--kirmizi); opacity: 0; animation: harf .6s var(--kolay) 1.2s forwards; }
   @keyframes harf { to { opacity: 1; transform: none; } }
   .giris { color: var(--ikincil); font-size: 17px; line-height: 1.6; max-width: 33em; margin-top: 22px; }
   @media (min-width: 920px) { .giris { font-size: 18.5px; } }
@@ -322,10 +333,10 @@
     <div>
       <div class="kimlik gir" style="--d:.1s">
         <div class="halka"><img src="profil.jpg" alt="İbrahim Diken" width="56" height="56"></div>
-        <span class="etiket"><i></i>Yapay zekâ · Yazılım · Güvenlik</span>
+        <div class="kimlik-ad"><b>İbrahim Diken</b><span class="etiket"><i></i>Yapay zekâ · Yazılım · Güvenlik</span></div>
       </div>
-      <h1 id="isim"><span class="sr">İbrahim Diken</span><span class="satir" aria-hidden="true">İbrahim</span><span class="satir" aria-hidden="true">Diken<span class="nokta">.</span></span></h1>
-      <p class="giris gir" style="--d:.75s">Videolarımda gösterdiğim <b>yapay zekâ araçları</b>, <b>iPhone kestirmeleri</b> ve <b>güvenlik kontrolleri</b> tek adreste. Her bağlantı doğrudan resmi kaynağa gider.</p>
+      <h1 id="isim"><span class="sr">İşine yarayan araçlar, tek adreste.</span><span class="satir" aria-hidden="true">İŞİNE YARAYAN</span><span class="don-satir gir" style="--d:.7s" aria-hidden="true"><span class="don" id="don">ARAÇLAR</span><span class="imlec"></span></span><span class="satir" aria-hidden="true">TEK ADRESTE<span class="nokta">.</span></span></h1>
+      <p class="giris gir" style="--d:.95s">Videolarımda gösterdiğim <b>yapay zekâ araçları</b>, <b>iPhone kestirmeleri</b> ve <b>güvenlik kontrolleri</b>. Hepsi ücretsiz; her bağlantı doğrudan resmi kaynağa gider.</p>
       <div class="eylem gir" style="--d:.9s">
         <a class="dugme kirmizi" href="#araclar">Araçları keşfet<svg class="ic"><use href="#i-asagi"/></svg></a>
         <a class="dugme hayalet" href="#videolar"><svg class="dolu"><use href="#i-oynat"/></svg>Videoları izle</a>
@@ -572,9 +583,23 @@ function gozle() {
   document.querySelectorAll('#isim .satir').forEach(sat => {
     const dugum = sat.firstChild, metin = dugum.textContent;
     const parca = document.createElement('span');
-    parca.innerHTML = [...metin].map(c => `<span class="harf" style="--i:${i++}">${c}</span>`).join('');
+    parca.innerHTML = [...metin].map(c => c === ' ' ? ' ' : `<span class="harf" style="--i:${i++}">${c}</span>`).join('');
     sat.replaceChild(parca, dugum);
   });
+})();
+
+// Başlıkta dönen kelime
+(() => {
+  const el = $('#don'); if (!el || azHareket) return;
+  const kelimeler = ['ARAÇLAR', 'KESTİRMELER', 'PROGRAMLAR', 'KONTROLLER'];
+  let n = 0;
+  setInterval(() => {
+    el.classList.add('cik');
+    setTimeout(() => {
+      n = (n + 1) % kelimeler.length; el.textContent = kelimeler[n];
+      el.classList.remove('cik'); el.classList.add('alt'); void el.offsetWidth; el.classList.remove('alt');
+    }, 360);
+  }, 2600);
 })();
 
 // Sayan istatistikler
