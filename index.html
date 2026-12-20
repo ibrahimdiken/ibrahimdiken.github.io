@@ -197,6 +197,41 @@
   .kopyala { display: inline-flex; align-items: center; gap: 6px; padding: 8px 11px; border-radius: 9px; border: 1px solid var(--cizgi2); background: var(--yuzey2); color: var(--yazi); font: 600 13px Inter, system-ui, sans-serif; cursor: pointer; }
   .kopyala svg { width: 15px; height: 15px; }
 
+  /* ===== Tüm videolar ===== */
+  .vizgara { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  @media (min-width: 560px) { .vizgara { grid-template-columns: repeat(4, 1fr); gap: 10px; } }
+  .kart.vkart { aspect-ratio: 9/16; border-radius: 14px; }
+  .vkart img { object-position: center; }
+  .vkart::after { background: linear-gradient(180deg, rgba(8,7,7,.35), transparent 22%, transparent 52%, rgba(8,7,7,.9) 80%, rgba(8,7,7,.98)); }
+  .vkart .alt { padding: 8px 8px 9px; }
+  .vkart h3 { font-size: 12px; line-height: 1.25; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .vkart time { display: block; font-size: 10.5px; color: var(--soluk); margin-top: 3px; }
+  .izl { position: absolute; top: 7px; left: 7px; z-index: 1; display: inline-flex; align-items: center; gap: 3px; padding: 3px 7px 3px 5px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(0,0,0,.5); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  .izl svg { width: 11px; height: 11px; fill: currentColor; }
+  .izl.viral { background: rgba(229,56,59,.85); }
+  .vrozet { position: absolute; top: 7px; right: 7px; z-index: 1; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: rgba(242,198,121,.92); color: #1a1208; }
+  .vrozet svg { width: 12px; height: 12px; }
+  .sirala { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--cizgi2); background: var(--yuzey); }
+  .sirala button { padding: 5px 11px; border: 0; border-radius: 999px; background: transparent; color: var(--soluk); font: 600 12px Inter, system-ui, sans-serif; cursor: pointer; }
+  .sirala button[aria-pressed="true"] { background: var(--yuzey2); color: var(--yazi); }
+  .daha { width: 100%; margin-top: 14px; }
+  .vsayilar { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 16px; border: 1px solid var(--cizgi2); border-radius: 14px; background: var(--yuzey); text-align: center; }
+  .vsayilar div { padding: 10px 4px; min-width: 0; }
+  .vsayilar div + div { border-left: 1px solid var(--cizgi); }
+  .vsayilar b { display: block; font: 400 24px/1 "Bebas Neue", Impact, sans-serif; letter-spacing: .02em; }
+  .vsayilar span { font-size: 11px; color: var(--soluk); }
+  .p-metin.uzun { white-space: pre-line; overflow-wrap: anywhere; font-size: 14.5px; }
+  .p-metin a { color: var(--amber); }
+  .bagla-baslik { margin-top: 20px; font-size: 11.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--soluk); }
+  .bagla { display: grid; grid-template-columns: 44px 1fr auto; gap: 12px; align-items: center; width: 100%; margin-top: 8px; padding: 8px 12px 8px 8px; border-radius: 14px; border: 1px solid rgba(242,198,121,.3);
+    background: linear-gradient(135deg, rgba(242,198,121,.08), transparent), var(--yuzey); color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color .2s; }
+  .bagla:hover { border-color: rgba(242,198,121,.6); }
+  .bagla img { width: 44px; height: auto; aspect-ratio: 9/16; object-fit: cover; border-radius: 8px; display: block; }
+  .bagla b { display: block; font-size: 14.5px; line-height: 1.3; }
+  .bagla small { display: block; font-size: 12.5px; color: var(--ikincil); margin-top: 1px; }
+  .bagla > svg { color: var(--amber); }
+
   footer { margin-top: 42px; padding-top: 22px; border-top: 1px solid var(--cizgi); text-align: center; color: var(--soluk); font-size: 12.5px; line-height: 1.7; }
   footer a { color: var(--ikincil); text-decoration: none; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
@@ -214,6 +249,8 @@
   <symbol id="i-kopya" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
   <symbol id="i-bilgi" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></symbol>
   <symbol id="i-ok" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-oynat" viewBox="0 0 24 24"><path d="M8 5.2v13.6L19 12z"/></symbol>
+  <symbol id="i-anahtar" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L4 16.8V20h3.2l5.3-5.3a4 4 0 0 0 5.2-5.4l-2.5 2.5-2.6-.4-.4-2.6z"/></symbol>
 </svg>
 
 <div class="sahne" aria-hidden="true"><div class="bulut b1"></div><div class="bulut b2"></div><div class="bulut b3"></div></div>
@@ -225,11 +262,12 @@
     <div class="halka gir"><img class="avatar" src="profil.jpg" alt="İbrahim Diken" width="108" height="108"></div>
     <div class="ust-yazi gir" style="--d:.15s">YAPAY ZEKÂ · YAZILIM</div>
     <h1 id="isim" aria-label="İbrahim Diken">İbrahim Diken</h1>
-    <p class="bio gir" style="--d:.75s">Videolarımda gösterdiğim yapay zekâ araçları, iPhone kestirmeleri ve güvenlik kontrolleri tek adreste. Her bağlantı doğrudan resmi kaynağa gider.</p>
-    <div class="sayilar gir" style="--d:.9s" aria-label="Özet">
-      <div><b data-say="11">0</b><span>araç ve rehber</span></div>
+    <p class="bio gir" style="--d:.75s">Videolarımda gösterdiğim yapay zekâ araçları, iPhone kestirmeleri, güvenlik kontrolleri ve bütün videolarım tek adreste. Her bağlantı doğrudan resmi kaynağa gider.</p>
+    <div class="sayilar gir" style="--d:.9s; max-width: 420px" aria-label="Özet">
+      <div><b data-say="11">0</b><span>araç</span></div>
+      <div><b data-say="45" id="s-video">0</b><span>video</span></div>
+      <div><b data-say="6.3" data-ondalik="1" data-son="M" id="s-izlenme">0</b><span>izlenme</span></div>
       <div><b data-say="100" data-son="%">0</b><span>ücretsiz</span></div>
-      <div><b data-say="0">0</b><span>reklam</span></div>
     </div>
     <nav class="sosyal gir" style="--d:1.05s" aria-label="Sosyal medya">
       <a href="https://www.instagram.com/devibrahimdiken/" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
@@ -240,13 +278,15 @@
   </header>
 
   <div class="cubuk" id="cubuk">
-    <label class="ara"><svg class="ic"><use href="#i-ara"/></svg><input id="ara" type="search" placeholder="Araç ya da konu ara" aria-label="Ara" autocomplete="off"></label>
+    <label class="ara"><svg class="ic"><use href="#i-ara"/></svg><input id="ara" type="search" placeholder="Araç, video ya da konu ara" aria-label="Ara" autocomplete="off"></label>
     <div class="cipler" role="toolbar" aria-label="Kategoriler">
       <button class="cip" data-k="hepsi" aria-pressed="true">Tümü</button>
       <button class="cip" data-k="iphone" aria-pressed="false">iPhone</button>
       <button class="cip" data-k="bilgisayar" aria-pressed="false">Bilgisayar</button>
       <button class="cip" data-k="yz" aria-pressed="false">Yapay zekâ</button>
       <button class="cip" data-k="guvenlik" aria-pressed="false">Güvenlik</button>
+      <button class="cip" data-k="gundem" aria-pressed="false">Gündem</button>
+      <button class="cip" data-k="eglence" aria-pressed="false">Eğlence</button>
     </div>
   </div>
 
@@ -255,15 +295,22 @@
       <div class="bolum"><h2>Son video</h2></div>
       <div id="one"></div>
     </section>
-    <section>
+    <section id="arac-bolum">
       <div class="bolum"><h2>Tüm araçlar</h2><span id="sayi"></span></div>
       <div class="izgara" id="izgara"></div>
-      <p class="bos gizli" id="bos">Sonuç yok. Başka bir kelime dene.</p>
     </section>
+    <section id="video-bolum" class="gizli">
+      <div class="bolum"><h2>Tüm videolar <span id="vsayi"></span></h2>
+        <div class="sirala" role="group" aria-label="Sırala"><button data-s="yeni" aria-pressed="true">En yeni</button><button data-s="populer" aria-pressed="false">En çok izlenen</button></div></div>
+      <div class="vizgara" id="vizgara"></div>
+      <button class="dg ikinci daha gizli" id="daha"></button>
+    </section>
+    <p class="bos gizli" id="bos">Sonuç yok. Başka bir kelime dene.</p>
   </main>
 
   <footer>
     Araçların hakları kendi geliştiricilerine aittir; burada yalnızca resmi linkleri var.<br>
+    <span id="v-guncel"></span>
     Yeni videolar geldikçe güncellenir · <a href="https://www.instagram.com/devibrahimdiken/">@devibrahimdiken</a>
   </footer>
 </div>
@@ -348,10 +395,71 @@ function ciz() {
     </button>` : '';
   const liste = ARACLAR.filter(a => uygun(a) && !(oneGoster && a.yeni));
   $('#izgara').innerHTML = liste.map(kartHTML).join('');
-  $('#bos').classList.toggle('gizli', liste.length > 0 || oneGoster);
   $('#sayi').textContent = `${liste.length + (oneGoster ? 1 : 0)} araç`;
+  const vliste = videoCiz();
+  $('#arac-bolum').classList.toggle('gizli', !liste.length && !oneGoster);
+  $('#bos').classList.toggle('gizli', liste.length > 0 || oneGoster || vliste > 0);
   gozle();
 }
+
+/* ===== Tüm videolar (veri/videolar.json, Instagram'dan) ===== */
+let VIDEOLAR = [], siralama = 'yeni', vHepsi = false;
+const ILK_ADET = 12;
+const kaca = n => n == null ? '–' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.', ',') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'B' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.', ',') + 'B' : String(n);
+const tarihYaz = (z, uzun) => new Date(z).toLocaleDateString('tr-TR', uzun ? { day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short', year: 'numeric' });
+const kac = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const KAT_AD = { iphone: 'iPhone', bilgisayar: 'Bilgisayar', yz: 'Yapay zekâ', guvenlik: 'Güvenlik', gundem: 'Gündem', eglence: 'Eğlence' };
+
+function vkartHTML(v) {
+  const arac = v.arac && ARACLAR.find(a => a.id === v.arac);
+  return `<button class="kart vkart gec" data-v="${v.ad}" aria-label="${kac(v.baslik)}">
+    <img src="${v.kapak}" alt="" loading="lazy" decoding="async" width="432" height="768"><span class="parla"></span>
+    <span class="izl${v.izlenme >= 1e5 ? ' viral' : ''}">${ikon('oynat', '')}${kaca(v.izlenme)}</span>
+    ${arac ? `<span class="vrozet" title="Aracı sayfada">${ikon('anahtar')}</span>` : ''}
+    <div class="alt"><h3>${kac(v.baslik)}</h3><time datetime="${v.tarih}">${tarihYaz(v.zaman)}</time></div>
+  </button>`;
+}
+function videoCiz() {
+  const bolum = $('#video-bolum');
+  if (!VIDEOLAR.length) { bolum.classList.add('gizli'); return 0; }
+  const liste = VIDEOLAR.filter(v => (kat === 'hepsi' || v.kat.includes(kat)) &&
+    (!sorgu || norm([v.baslik, v.aciklama, v.kat.map(k => KAT_AD[k]).join(' '), v.arac || ''].join(' ')).includes(sorgu)));
+  if (siralama === 'populer') liste.sort((a, b) => (b.izlenme || 0) - (a.izlenme || 0));
+  const goster = vHepsi ? liste : liste.slice(0, ILK_ADET);
+  bolum.classList.toggle('gizli', !liste.length);
+  $('#vsayi').textContent = `· ${liste.length}`;
+  $('#vizgara').innerHTML = goster.map(vkartHTML).join('');
+  const daha = $('#daha');
+  daha.classList.toggle('gizli', goster.length >= liste.length);
+  daha.textContent = `Tüm videoları göster (${liste.length})`;
+  return liste.length;
+}
+function acVideo(ad) {
+  const v = VIDEOLAR.find(x => x.ad === ad); if (!v) return;
+  const arac = v.arac && ARACLAR.find(a => a.id === v.arac);
+  const metin = kac(v.aciklama || '').replace(/https?:\/\/[^\s<]+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
+  $('#panel').innerHTML = `<div class="tutamac"></div>
+    <div class="p-ust"><img src="${v.kapak}" alt=""><div><h3 id="d-baslik">${kac(v.baslik)}</h3><div class="platform">Instagram Reels · ${tarihYaz(v.zaman, true)}</div></div>
+      <button class="kapat" aria-label="Kapat">${ikon('x')}</button></div>
+    <div class="vsayilar"><div><b>${kaca(v.izlenme)}</b><span>izlenme</span></div><div><b>${kaca(v.begeni)}</b><span>beğeni</span></div><div><b>${kaca(v.yorum)}</b><span>yorum</span></div><div><b>${kaca(v.paylasim)}</b><span>paylaşım</span></div></div>
+    ${arac ? `<div class="bagla-baslik">Videodaki araç</div><button class="bagla" data-id="${arac.id}"><img src="img/${arac.id}.jpg" alt=""><span><b>${arac.ad}</b><small>${arac.kisa}</small></span>${ikon('ok')}</button>` : ''}
+    ${metin ? `<p class="p-metin uzun">${metin}</p>` : ''}
+    <div class="p-dugmeler"><a class="dg ana" href="${v.link}" target="_blank" rel="noopener"><svg style="fill:currentColor"><use href="#i-ig"/></svg>Instagram'da izle</a></div>`;
+  panelAc('v-' + v.ad);
+}
+function panelAc(hash) {
+  const d = $('#detay'); if (!d.open) d.showModal(); $('#panel').scrollTop = 0;
+  history.replaceState(null, '', '#' + hash);
+}
+const videoYukle = fetch('veri/videolar.json').then(r => r.json()).then(veri => {
+  VIDEOLAR = veri.videolar || [];
+  const toplam = VIDEOLAR.reduce((t, v) => t + (v.izlenme || 0), 0);
+  $('#s-video').dataset.say = VIDEOLAR.length;
+  $('#s-izlenme').dataset.say = (toplam / 1e6).toFixed(1);
+  if (veri.guncelleme) $('#v-guncel').textContent = `Video sayıları Instagram'dan ${tarihYaz(veri.guncelleme, true)} tarihinde alındı.`;
+  ciz();
+  if (location.hash.startsWith('#v-')) acVideo(decodeURIComponent(location.hash.slice(3)));
+}).catch(() => {});
 
 /* ===== Efektler ===== */
 const azHareket = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -359,11 +467,12 @@ let gozcu = null, ilkCizim = true;
 function gozle() {
   const els = [...document.querySelectorAll('.gec:not(.gorundu)')];
   if (azHareket || !('IntersectionObserver' in window)) { els.forEach(e => e.classList.add('gorundu')); return; }
-  if (!ilkCizim) { els.forEach((e, i) => setTimeout(() => e.classList.add('gorundu'), i * 45)); return; }
-  ilkCizim = false;
-  gozcu = gozcu || new IntersectionObserver(girdiler => {
-    let n = 0;
-    girdiler.forEach(g => { if (g.isIntersecting) { const e = g.target; setTimeout(() => e.classList.add('gorundu'), 120 + n++ * 90); gozcu.unobserve(e); } });
+  // Her çizimde gözcü: ekrandakiler sırayla gelir, aşağıdakiler kaydırınca gelir (uzun video listesinde de akıcı)
+  if (gozcu) gozcu.disconnect();
+  gozcu = new IntersectionObserver(girdiler => {
+    let n = 0; const bas = ilkCizim ? 120 : 0, ara = ilkCizim ? 90 : 45;
+    girdiler.forEach(g => { if (g.isIntersecting) { const e = g.target; setTimeout(() => e.classList.add('gorundu'), bas + Math.min(n++, 10) * ara); gozcu.unobserve(e); } });
+    ilkCizim = false;
   }, { rootMargin: '0px 0px -8% 0px' });
   els.forEach(e => gozcu.observe(e));
 }
@@ -378,12 +487,15 @@ function gozle() {
 
 // Sayan istatistikler
 $('[data-say="11"]').dataset.say = ARACLAR.length;
-setTimeout(() => document.querySelectorAll('[data-say]').forEach(b => {
-  const hedef = +b.dataset.say, son = b.dataset.son || '', t0 = performance.now(), sure = 1400;
-  if (azHareket || hedef === 0) { b.textContent = hedef + son; return; }
-  const adim = t => { const p = Math.min(1, (t - t0) / sure), e = 1 - Math.pow(1 - p, 3); b.textContent = Math.round(hedef * e) + son; if (p < 1) requestAnimationFrame(adim); };
+const sayac = () => document.querySelectorAll('[data-say]').forEach(b => {
+  const hedef = +b.dataset.say, son = b.dataset.son || '', ond = +(b.dataset.ondalik || 0), t0 = performance.now(), sure = 1400;
+  const yaz = x => (ond ? x.toFixed(ond).replace('.', ',') : Math.round(x)) + son;
+  if (azHareket || hedef === 0) { b.textContent = yaz(hedef); return; }
+  const adim = t => { const p = Math.min(1, (t - t0) / sure), e = 1 - Math.pow(1 - p, 3); b.textContent = yaz(hedef * e); if (p < 1) requestAnimationFrame(adim); };
   requestAnimationFrame(adim);
-}), 1000);
+});
+// Video sayıları gelsin, sonra say (en geç 2,5 sn bekler)
+Promise.all([Promise.race([videoYukle, new Promise(r => setTimeout(r, 2500))]), new Promise(r => setTimeout(r, 1000))]).then(sayac);
 
 // Parmağı / fareyi takip eden ışık
 const isik = $('#isik');
@@ -439,15 +551,23 @@ function ac(id) {
     <div class="p-ust"><img src="img/${a.id}.jpg" alt=""><div><h3 id="d-baslik">${a.ad}</h3><div class="platform">${a.platform}</div></div>
       <button class="kapat" aria-label="Kapat">${ikon('x')}</button></div>
     ${a.metin ? `<p class="p-metin">${a.metin}</p>` : ''}${kod}${adimlar}
-    ${a.not ? `<div class="not">${ikon('bilgi')}<span>${a.not}</span></div>` : ''}${linkler}`;
-  const d = $('#detay'); d.showModal(); $('#panel').scrollTop = 0;
-  history.replaceState(null, '', '#' + id);
+    ${a.not ? `<div class="not">${ikon('bilgi')}<span>${a.not}</span></div>` : ''}${linkler}${aracVideolari(a.id)}`;
+  panelAc(id);
+}
+function aracVideolari(id) {
+  const vs = VIDEOLAR.filter(v => v.arac === id); if (!vs.length) return '';
+  return `<div class="bagla-baslik">${vs.length > 1 ? 'Videoları' : 'Videosu'}</div>` + vs.map(v =>
+    `<button class="bagla" data-v="${v.ad}"><img src="${v.kapak}" alt=""><span><b>${kac(v.baslik)}</b><small>${tarihYaz(v.zaman)} · ${kaca(v.izlenme)} izlenme</small></span>${ikon('ok')}</button>`).join('');
 }
 function kapat() { const d = $('#detay'); if (d.open) d.close(); }
 
 document.addEventListener('click', async e => {
+  const vk = e.target.closest('[data-v]'); if (vk) return acVideo(vk.dataset.v);
   const k = e.target.closest('[data-id]'); if (k) return ac(k.dataset.id);
   if (e.target.closest('.kapat')) return kapat();
+  const s = e.target.closest('.sirala button');
+  if (s) { siralama = s.dataset.s; document.querySelectorAll('.sirala button').forEach(x => x.setAttribute('aria-pressed', x === s)); return ciz(); }
+  if (e.target.closest('#daha')) { vHepsi = true; return ciz(); }
   const c = e.target.closest('.cip');
   if (c) { kat = c.dataset.k; document.querySelectorAll('.cip').forEach(x => x.setAttribute('aria-pressed', x === c)); return ciz(); }
   const kp = e.target.closest('.kopyala');
@@ -460,7 +580,7 @@ const cubuk = $('#cubuk');
 addEventListener('scroll', () => cubuk.classList.toggle('golgeli', cubuk.getBoundingClientRect().top <= 0), { passive: true });
 
 ciz();
-if (location.hash) ac(decodeURIComponent(location.hash.slice(1)));
+if (location.hash && !location.hash.startsWith('#v-')) ac(decodeURIComponent(location.hash.slice(1)));
 </script>
 </body>
 </html>
